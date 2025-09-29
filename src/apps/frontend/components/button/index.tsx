@@ -10,6 +10,7 @@ interface ButtonProps {
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   type?: ButtonType;
   kind?: ButtonKind;
+  className?: string;
 }
 
 const ButtonClasses: Record<ButtonKind, string> = {
@@ -39,11 +40,13 @@ const Button: React.FC<PropsWithChildren<ButtonProps>> = ({
   onClick,
   type = ButtonType.BUTTON,
   kind = ButtonKind.PRIMARY,
+  className,
 }) => (
   <button
     className={clsx(
       ButtonClasses[kind],
       disabled || isLoading ? DisabledClasses[kind] : EnabledClasses[kind],
+      className,
     )}
     disabled={disabled || isLoading}
     type={type}
